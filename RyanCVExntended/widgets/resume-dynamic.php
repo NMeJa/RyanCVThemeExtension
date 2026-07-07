@@ -1,7 +1,8 @@
 <?php
+
 namespace Elementor;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if (! defined('ABSPATH')) exit; // Exit if accessed directly
 
 /**
  * RyanCV Resume (Dynamic) Widget.
@@ -9,25 +10,31 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
  * @since 1.0
  */
 
-class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
+class RyanCV_Resume_Dynamic_Widget extends Widget_Base
+{
 
-	public function get_name() {
+	public function get_name()
+	{
 		return 'ryancv-resume-dynamic';
 	}
 
-	public function get_title() {
-		return esc_html__( 'Resume (Dynamic)', 'ryancv-plugin' );
+	public function get_title()
+	{
+		return esc_html__('Resume (Dynamic)', 'ryancv-plugin');
 	}
 
-	public function get_icon() {
+	public function get_icon()
+	{
 		return 'eicon-parallax';
 	}
 
-	public function get_categories() {
-		return [ 'ryancv-category' ];
+	public function get_categories()
+	{
+		return ['ryancv-category'];
 	}
 
-    public function get_html_wrapper_class() {
+	public function get_html_wrapper_class()
+	{
 		return parent::get_html_wrapper_class() . ' elementor-widget-ryancv-resume';
 	}
 	/**
@@ -35,9 +42,10 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 	 *
 	 * @since 1.0
 	 */
-	protected function register_controls() {
-		if ( function_exists( 'get_field' ) ) {
-			$fa_version = get_field( 'fa_version', 'option' );
+	protected function register_controls()
+	{
+		if (function_exists('get_field')) {
+			$fa_version = get_field('fa_version', 'option');
 		} else {
 			$fa_version = false;
 		}
@@ -45,7 +53,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'heading_tab',
 			[
-				'label' => esc_html__( 'Title', 'ryancv-plugin' ),
+				'label' => esc_html__('Title', 'ryancv-plugin'),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -53,32 +61,32 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'title',
 			[
-				'label'       => esc_html__( 'Title', 'ryancv-plugin' ),
+				'label'       => esc_html__('Title', 'ryancv-plugin'),
 				'type'        => Controls_Manager::TEXTAREA,
 				'dynamic' => [
 					'active' => true,
 				],
-				'placeholder' => esc_html__( 'Enter title', 'ryancv-plugin' ),
-				'default'     => esc_html__( 'Title', 'ryancv-plugin' ),
+				'placeholder' => esc_html__('Enter title', 'ryancv-plugin'),
+				'default'     => esc_html__('Title', 'ryancv-plugin'),
 			]
 		);
 
-		if ( ! $fa_version ) {
-		$this->add_control(
-			'title_icon',
-			[
-				'label'       => esc_html__( 'Title Icon', 'ryancv-plugin' ),
-				'type'        => Controls_Manager::ICON,
-			]
-		);
+		if (! $fa_version) {
+			$this->add_control(
+				'title_icon',
+				[
+					'label'       => esc_html__('Title Icon', 'ryancv-plugin'),
+					'type'        => Controls_Manager::ICON,
+				]
+			);
 		} else {
-		$this->add_control(
-			'title_icon',
-			[
-				'label'       => esc_html__( 'Title Icon', 'ryancv-plugin' ),
-				'type'        => Controls_Manager::ICONS,
-			]
-		);
+			$this->add_control(
+				'title_icon',
+				[
+					'label'       => esc_html__('Title Icon', 'ryancv-plugin'),
+					'type'        => Controls_Manager::ICONS,
+				]
+			);
 		}
 
 		$this->end_controls_section();
@@ -86,7 +94,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'content_tab',
 			[
-				'label' => esc_html__( 'Content', 'ryancv-plugin' ),
+				'label' => esc_html__('Content', 'ryancv-plugin'),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -94,10 +102,10 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'use_posts',
 			[
-				'label' => esc_html__( 'Use Posts', 'ryancv-plugin' ),
+				'label' => esc_html__('Use Posts', 'ryancv-plugin'),
 				'type' => Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Yes', 'ryancv-plugin' ),
-				'label_off' => esc_html__( 'No', 'ryancv-plugin' ),
+				'label_on' => esc_html__('Yes', 'ryancv-plugin'),
+				'label_off' => esc_html__('No', 'ryancv-plugin'),
 				'return_value' => 'yes',
 				'default' => 'no',
 			]
@@ -106,7 +114,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'post_type',
 			[
-				'label' => esc_html__( 'Post Type', 'ryancv-plugin' ),
+				'label' => esc_html__('Post Type', 'ryancv-plugin'),
 				'type' => Controls_Manager::SELECT,
 				'default' => 'post',
 				'options' => $this->get_post_types(),
@@ -119,7 +127,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'taxonomy_type',
 			[
-				'label' => esc_html__( 'Taxonomy', 'ryancv-plugin' ),
+				'label' => esc_html__('Taxonomy', 'ryancv-plugin'),
 				'type' => Controls_Manager::SELECT,
 				'default' => 'category',
 				'options' => $this->get_taxonomies(),
@@ -132,7 +140,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'taxonomy_terms',
 			[
-				'label' => esc_html__( 'Terms', 'ryancv-plugin' ),
+				'label' => esc_html__('Terms', 'ryancv-plugin'),
 				'type' => Controls_Manager::SELECT2,
 				'multiple' => true,
 				'options' => $this->get_taxonomy_terms(),
@@ -142,22 +150,49 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 			]
 		);
 
+		// this changed: Added pagination controls so a Load More button can be shown once results exceed the limit.
+		$this->add_control(
+			'posts_per_page',
+			[
+				'label' => esc_html__('Items Per Page', 'ryancv-plugin'),
+				'type' => Controls_Manager::NUMBER,
+				'default' => 4,
+				'condition' => [
+					'use_posts' => 'yes'
+				],
+			]
+		);
+
+		$this->add_control(
+			'load_more_text',
+			[
+				'label' => esc_html__('Load More Button Text', 'ryancv-plugin'),
+				'type' => Controls_Manager::TEXT,
+				'default' => esc_html__('Load More', 'ryancv-plugin'),
+				'condition' => [
+					'use_posts' => 'yes'
+				],
+			]
+		);
+
 		$repeater = new \Elementor\Repeater();
 
 		$repeater->add_control(
-			'active', [
-				'label' => esc_html__( 'Active', 'ryancv-plugin' ),
+			'active',
+			[
+				'label' => esc_html__('Active', 'ryancv-plugin'),
 				'type' => Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Yes', 'ryancv-plugin' ),
-				'label_off' => esc_html__( 'No', 'ryancv-plugin' ),
+				'label_on' => esc_html__('Yes', 'ryancv-plugin'),
+				'label_off' => esc_html__('No', 'ryancv-plugin'),
 				'return_value' => 'yes',
 				'default' => 'no',
 			]
 		);
 
 		$repeater->add_control(
-			'image', [
-				'label' => esc_html__( 'Image', 'ryancv-plugin' ),
+			'image',
+			[
+				'label' => esc_html__('Image', 'ryancv-plugin'),
 				'type' => Controls_Manager::MEDIA,
 				'default' => [
 					'url' => '',
@@ -166,60 +201,66 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		);
 
 		$repeater->add_control(
-			'years', [
-				'label'       => esc_html__( 'Years', 'ryancv-plugin' ),
+			'years',
+			[
+				'label'       => esc_html__('Years', 'ryancv-plugin'),
 				'type'        => Controls_Manager::TEXTAREA,
-				'placeholder' => esc_html__( 'Enter years', 'ryancv-plugin' ),
-				'default' => esc_html__( 'Enter years', 'ryancv-plugin' ),
+				'placeholder' => esc_html__('Enter years', 'ryancv-plugin'),
+				'default' => esc_html__('Enter years', 'ryancv-plugin'),
 			]
 		);
 
 		$repeater->add_control(
-			'title', [
-				'label'       => esc_html__( 'Title', 'ryancv-plugin' ),
+			'title',
+			[
+				'label'       => esc_html__('Title', 'ryancv-plugin'),
 				'type'        => Controls_Manager::TEXTAREA,
-				'placeholder' => esc_html__( 'Enter title', 'ryancv-plugin' ),
-				'default' => esc_html__( 'Enter title', 'ryancv-plugin' ),
+				'placeholder' => esc_html__('Enter title', 'ryancv-plugin'),
+				'default' => esc_html__('Enter title', 'ryancv-plugin'),
 			]
 		);
 
 		$repeater->add_control(
-			'subtitle', [
-				'label'       => esc_html__( 'Subtitle', 'ryancv-plugin' ),
+			'subtitle',
+			[
+				'label'       => esc_html__('Subtitle', 'ryancv-plugin'),
 				'type'        => Controls_Manager::TEXTAREA,
-				'placeholder' => esc_html__( 'Enter subtitle', 'ryancv-plugin' ),
-				'default' => esc_html__( 'Enter subtitle', 'ryancv-plugin' ),
+				'placeholder' => esc_html__('Enter subtitle', 'ryancv-plugin'),
+				'default' => esc_html__('Enter subtitle', 'ryancv-plugin'),
 			]
 		);
 
 		$repeater->add_control(
-			'text', [
-				'label'       => esc_html__( 'Text', 'ryancv-plugin' ),
+			'text',
+			[
+				'label'       => esc_html__('Text', 'ryancv-plugin'),
 				'type'        => Controls_Manager::WYSIWYG,
-				'placeholder' => esc_html__( 'Enter text', 'ryancv-plugin' ),
-				'default' => esc_html__( 'Enter text', 'ryancv-plugin' ),
+				'placeholder' => esc_html__('Enter text', 'ryancv-plugin'),
+				'default' => esc_html__('Enter text', 'ryancv-plugin'),
 			]
 		);
 
 		$repeater->add_control(
-			'button_type', [
-				'label'       => esc_html__( 'Button (Type)', 'ryancv-plugin' ),
+			'button_type',
+			[
+				'label'       => esc_html__('Button (Type)', 'ryancv-plugin'),
 				'type'        => Controls_Manager::SELECT,
 				'default' => 'hide',
 				'options' => [
-					'hide'  => __( 'Hide', 'ryancv-plugin' ),
-					'link'  => __( 'Link', 'ryancv-plugin' ),
-					'image' => __( 'Image', 'ryancv-plugin' ),
+					'hide'  => __('Hide', 'ryancv-plugin'),
+					'link'  => __('Link', 'ryancv-plugin'),
+					'image' => __('Image', 'ryancv-plugin'),
 				],
 			]
 		);
 
 		$repeater->add_control(
-			'button_label', [
-				'label'       => esc_html__( 'Button (Label)', 'ryancv-plugin' ),
+			'button_label',
+			[
+				'label'       => esc_html__('Button (Label)', 'ryancv-plugin'),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => esc_html__( 'Button Label', 'ryancv-plugin' ),
-				'default'	=> esc_html__( 'Button', 'ryancv-plugin' ),
+				'placeholder' => esc_html__('Button Label', 'ryancv-plugin'),
+				'default'	=> esc_html__('Button', 'ryancv-plugin'),
 				'condition' => [
 					'button_type' => ['link', 'image']
 				]
@@ -227,8 +268,9 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		);
 
 		$repeater->add_control(
-			'button_link', [
-				'label'       => esc_html__( 'Button (Link)', 'ryancv-plugin' ),
+			'button_link',
+			[
+				'label'       => esc_html__('Button (Link)', 'ryancv-plugin'),
 				'type' => Controls_Manager::URL,
 				'dynamic' => [
 					'active' => true,
@@ -241,8 +283,9 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		);
 
 		$repeater->add_control(
-			'button_image', [
-				'label'       => esc_html__( 'Image', 'ryancv-plugin' ),
+			'button_image',
+			[
+				'label'       => esc_html__('Image', 'ryancv-plugin'),
 				'type' => Controls_Manager::MEDIA,
 				'default' => [
 					'url' => \Elementor\Utils::get_placeholder_image_src(),
@@ -256,7 +299,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items',
 			[
-				'label' => esc_html__( 'Items', 'ryancv-plugin' ),
+				'label' => esc_html__('Items', 'ryancv-plugin'),
 				'type' => Controls_Manager::REPEATER,
 				'prevent_empty' => false,
 				'fields' => $repeater->get_controls(),
@@ -385,7 +428,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'settings_tab',
 			[
-				'label' => esc_html__( 'Settings', 'ryancv-plugin' ),
+				'label' => esc_html__('Settings', 'ryancv-plugin'),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -393,12 +436,12 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'layout',
 			[
-				'label'       => esc_html__( 'Layout', 'ryancv-plugin' ),
+				'label'       => esc_html__('Layout', 'ryancv-plugin'),
 				'type'        => Controls_Manager::SELECT,
 				'default' => 'default',
 				'options' => [
-					'default'  => __( 'Style-1', 'ryancv-plugin' ),
-					'style-2' => __( 'Style-2', 'ryancv-plugin' ),
+					'default'  => __('Style-1', 'ryancv-plugin'),
+					'style-2' => __('Style-2', 'ryancv-plugin'),
 				],
 			]
 		);
@@ -406,12 +449,12 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'style_ui',
 			[
-				'label'       => esc_html__( 'Style UI', 'ryancv-plugin' ),
+				'label'       => esc_html__('Style UI', 'ryancv-plugin'),
 				'type'        => Controls_Manager::SELECT,
 				'default' => 'default',
 				'options' => [
-					'default'  => __( 'Default', 'ryancv-plugin' ),
-					'gradient' => __( 'Gradient', 'ryancv-plugin' ),
+					'default'  => __('Default', 'ryancv-plugin'),
+					'gradient' => __('Gradient', 'ryancv-plugin'),
 				],
 			]
 		);
@@ -419,12 +462,12 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'timeline',
 			[
-				'label'       => esc_html__( 'Timeline', 'ryancv-plugin' ),
+				'label'       => esc_html__('Timeline', 'ryancv-plugin'),
 				'type'        => Controls_Manager::SELECT,
 				'default' => 'yes',
 				'options' => [
-					'no'  => __( 'Hide', 'ryancv-plugin' ),
-					'yes' => __( 'Show', 'ryancv-plugin' ),
+					'no'  => __('Hide', 'ryancv-plugin'),
+					'yes' => __('Show', 'ryancv-plugin'),
 				],
 			]
 		);
@@ -434,7 +477,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'title_styling',
 			[
-				'label'     => esc_html__( 'Title', 'ryancv-plugin' ),
+				'label'     => esc_html__('Title', 'ryancv-plugin'),
 				'tab'       => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -442,7 +485,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'title_color',
 			[
-				'label'     => esc_html__( 'Color', 'ryancv-plugin' ),
+				'label'     => esc_html__('Color', 'ryancv-plugin'),
 				'type'      => Controls_Manager::COLOR,
 				'default'	=> '',
 				'selectors' => [
@@ -454,7 +497,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'title_color_d',
 			[
-				'label'     => esc_html__( 'Color (Dark)', 'ryancv-plugin' ),
+				'label'     => esc_html__('Color (Dark)', 'ryancv-plugin'),
 				'type'      => Controls_Manager::COLOR,
 				'default'	=> '',
 				'selectors' => [
@@ -474,7 +517,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'title_icon_color',
 			[
-				'label'     => esc_html__( 'Icon Color', 'ryancv-plugin' ),
+				'label'     => esc_html__('Icon Color', 'ryancv-plugin'),
 				'type'      => Controls_Manager::COLOR,
 				'default'	=> '',
 				'selectors' => [
@@ -487,7 +530,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'title_icon_color_d',
 			[
-				'label'     => esc_html__( 'Icon Color (Dark)', 'ryancv-plugin' ),
+				'label'     => esc_html__('Icon Color (Dark)', 'ryancv-plugin'),
 				'type'      => Controls_Manager::COLOR,
 				'default'	=> '',
 				'selectors' => [
@@ -502,7 +545,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->start_controls_section(
 			'items_styling',
 			[
-				'label' => esc_html__( 'Items', 'ryancv-plugin' ),
+				'label' => esc_html__('Items', 'ryancv-plugin'),
 				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -510,7 +553,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_bg_color',
 			[
-				'label'     => esc_html__( 'BG Color - Gradient UI', 'ryancv-plugin' ),
+				'label'     => esc_html__('BG Color - Gradient UI', 'ryancv-plugin'),
 				'type'      => Controls_Manager::COLOR,
 				'default'	=> '',
 				'selectors' => [
@@ -522,7 +565,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_bg_color_d',
 			[
-				'label'     => esc_html__( 'BG Color - Gradient UI (Dark)', 'ryancv-plugin' ),
+				'label'     => esc_html__('BG Color - Gradient UI (Dark)', 'ryancv-plugin'),
 				'type'      => Controls_Manager::COLOR,
 				'default'	=> '',
 				'selectors' => [
@@ -534,7 +577,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_date_color',
 			[
-				'label' => esc_html__( 'Date Color', 'ryancv-plugin' ),
+				'label' => esc_html__('Date Color', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -546,7 +589,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_date_color_d',
 			[
-				'label' => esc_html__( 'Date Color (Dark)', 'ryancv-plugin' ),
+				'label' => esc_html__('Date Color (Dark)', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -558,7 +601,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_date2_color',
 			[
-				'label' => esc_html__( 'Date Active Color', 'ryancv-plugin' ),
+				'label' => esc_html__('Date Active Color', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -570,7 +613,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_date2_color_d',
 			[
-				'label' => esc_html__( 'Date Active Color (Dark)', 'ryancv-plugin' ),
+				'label' => esc_html__('Date Active Color (Dark)', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -583,7 +626,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name' => 'items_date_typography',
-				'label' => esc_html__( 'Date Typography:', 'ryancv-plugin' ),
+				'label' => esc_html__('Date Typography:', 'ryancv-plugin'),
 				'selector' => '{{WRAPPER}} .resume-items .resume-item .date',
 			]
 		);
@@ -591,7 +634,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_title_color',
 			[
-				'label' => esc_html__( 'Title Color', 'ryancv-plugin' ),
+				'label' => esc_html__('Title Color', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -603,7 +646,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_title_color_d',
 			[
-				'label' => esc_html__( 'Title Color (Dark)', 'ryancv-plugin' ),
+				'label' => esc_html__('Title Color (Dark)', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -616,7 +659,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name' => 'items_title_typography',
-				'label' => esc_html__( 'Title Typography:', 'ryancv-plugin' ),
+				'label' => esc_html__('Title Typography:', 'ryancv-plugin'),
 				'selector' => '{{WRAPPER}} .resume-items .resume-item .name',
 			]
 		);
@@ -624,7 +667,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_subtitle_color',
 			[
-				'label' => esc_html__( 'Subtitle Color', 'ryancv-plugin' ),
+				'label' => esc_html__('Subtitle Color', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -636,7 +679,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_subtitle_color_d',
 			[
-				'label' => esc_html__( 'Subtitle Color (Dark)', 'ryancv-plugin' ),
+				'label' => esc_html__('Subtitle Color (Dark)', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -649,7 +692,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name' => 'items_subtitle_typography',
-				'label' => esc_html__( 'Subtitle Typography:', 'ryancv-plugin' ),
+				'label' => esc_html__('Subtitle Typography:', 'ryancv-plugin'),
 				'selector' => '{{WRAPPER}} .resume-items .resume-item .company',
 			]
 		);
@@ -657,7 +700,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_text_color',
 			[
-				'label' => esc_html__( 'Text Color', 'ryancv-plugin' ),
+				'label' => esc_html__('Text Color', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -669,7 +712,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'items_text_color_d',
 			[
-				'label' => esc_html__( 'Text Color (Dark)', 'ryancv-plugin' ),
+				'label' => esc_html__('Text Color (Dark)', 'ryancv-plugin'),
 				'type' => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -682,7 +725,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name' => 'items_text_typography',
-				'label' => esc_html__( 'Text Typography:', 'ryancv-plugin' ),
+				'label' => esc_html__('Text Typography:', 'ryancv-plugin'),
 				'selector' => '{{WRAPPER}} .resume-items .resume-item .single-post-text',
 			]
 		);
@@ -690,7 +733,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'item_button_color',
 			[
-				'label'     => esc_html__( 'Button Color', 'ryancv-plugin' ),
+				'label'     => esc_html__('Button Color', 'ryancv-plugin'),
 				'type'      => Controls_Manager::COLOR,
 				'default'	=> '',
 				'selectors' => [
@@ -702,7 +745,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->add_control(
 			'item_button_color_d',
 			[
-				'label'     => esc_html__( 'Button Color (Dark)', 'ryancv-plugin' ),
+				'label'     => esc_html__('Button Color (Dark)', 'ryancv-plugin'),
 				'type'      => Controls_Manager::COLOR,
 				'default'	=> '',
 				'selectors' => [
@@ -715,7 +758,7 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'item_button_typography',
-				'label'     => esc_html__( 'Button Typography', 'ryancv-plugin' ),
+				'label'     => esc_html__('Button Typography', 'ryancv-plugin'),
 				'selector' => '{{WRAPPER}} .resume-items .resume-item .single-post-text .lnk',
 			]
 		);
@@ -723,57 +766,61 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 		$this->end_controls_section();
 	}
 
-	private function get_post_types() {
+	private function get_post_types()
+	{
 		$post_types = get_post_types(['public' => true], 'objects');
 		$options = [];
-		
+
 		foreach ($post_types as $post_type) {
 			$options[$post_type->name] = $post_type->label;
 		}
-		
+
 		return $options;
 	}
-	
-	private function get_taxonomies() {
+
+	private function get_taxonomies()
+	{
 		$taxonomies = get_taxonomies(['public' => true], 'objects');
 		$options = [];
-		
+
 		foreach ($taxonomies as $taxonomy) {
 			$options[$taxonomy->name] = $taxonomy->label;
 		}
-		
+
 		return $options;
 	}
-	
-	private function get_taxonomy_terms() {
+
+	private function get_taxonomy_terms()
+	{
 		$terms = get_terms();
 		$options = [];
-		
+
 		if (!empty($terms) && !is_wp_error($terms)) {
 			foreach ($terms as $term) {
 				$options[$term->term_id] = $term->name;
 			}
 		}
-		
+
 		return $options;
 	}
 
-	private function get_mapped_field_value( $setting_key, $post_id ) {
+	private function get_mapped_field_value($setting_key, $post_id)
+	{
 		$settings = $this->get_settings_for_display();
-		$meta_key = isset( $settings[ $setting_key ] ) ? $settings[ $setting_key ] : '';
+		$meta_key = isset($settings[$setting_key]) ? $settings[$setting_key] : '';
 
-		if ( empty( $meta_key ) ) {
+		if (empty($meta_key)) {
 			return '';
 		}
 
-		if ( function_exists( 'get_field' ) ) {
-			$acf_value = get_field( $meta_key, $post_id );
-			if ( ! empty( $acf_value ) ) {
+		if (function_exists('get_field')) {
+			$acf_value = get_field($meta_key, $post_id);
+			if (! empty($acf_value)) {
 				return $acf_value;
 			}
 		}
 
-		return get_post_meta( $post_id, $meta_key, true );
+		return get_post_meta($post_id, $meta_key, true);
 	}
 
 	/**
@@ -781,49 +828,55 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 	 *
 	 * @since 1.0
 	 */
-	protected function render() {
+	protected function render()
+	{
 		$settings = $this->get_settings_for_display();
 
-		$this->add_inline_editing_attributes( 'title', 'basic' );
+		$this->add_inline_editing_attributes('title', 'basic');
 
-		if ( function_exists( 'get_field' ) ) {
-			$fa_version = get_field( 'fa_version', 'option' );
+		if (function_exists('get_field')) {
+			$fa_version = get_field('fa_version', 'option');
 		} else {
 			$fa_version = false;
 		}
 
-		?>
+?>
 
 		<!-- resume item -->
-		<div class="resume-item<?php if ( $settings['style_ui'] == 'gradient' ) : ?> styled-gradient<?php endif; ?>">
-			
-			<?php if ( $settings['title'] ) : ?>
-			<div class="resume-title border-line-h">
-				<?php if( ! empty($settings['title_icon']) ) : ?>
-				<div class="icon">
-					<?php if ( ! $fa_version ) : ?>
-						<i class="<?php echo esc_attr( $settings['title_icon'] ); ?>"></i>
-					<?php else : ?>
-						<?php \Elementor\Icons_Manager::render_icon( $settings['title_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+		<div class="resume-item<?php if ($settings['style_ui'] == 'gradient') : ?> styled-gradient<?php endif; ?>">
+
+			<?php if ($settings['title']) : ?>
+				<div class="resume-title border-line-h">
+					<?php if (! empty($settings['title_icon'])) : ?>
+						<div class="icon">
+							<?php if (! $fa_version) : ?>
+								<i class="<?php echo esc_attr($settings['title_icon']); ?>"></i>
+							<?php else : ?>
+								<?php \Elementor\Icons_Manager::render_icon($settings['title_icon'], ['aria-hidden' => 'true']); ?>
+							<?php endif; ?>
+						</div>
 					<?php endif; ?>
+					<div class="name">
+						<span <?php echo $this->get_render_attribute_string('title'); ?>><?php echo wp_kses_post($settings['title']); ?></span>
+					</div>
 				</div>
-				<?php endif; ?>
-				<div class="name">
-					<span <?php echo $this->get_render_attribute_string( 'title' ); ?>><?php echo wp_kses_post( $settings['title'] ); ?></span>
-				</div>
-			</div>
 			<?php endif; ?>
 
-			<?php if ( $settings['use_posts'] === 'yes' ) : ?>
+			<?php if ($settings['use_posts'] === 'yes') :
+				// this changed: Added limit tracking so items beyond the configured "Items Per Page" are
+				// hidden and revealed via the Load More button below.
+				$resume_limit = ! empty($settings['posts_per_page']) ? (int) $settings['posts_per_page'] : 4;
+				$resume_index = 0;
+			?>
 				<!-- Dynamic Content -->
-				<div class="resume-items<?php if ( $settings['timeline'] == 'yes' ) : ?> line-timeline<?php endif; ?>">
-					<?php 
+				<div class="resume-items ryancv-resume-list-container<?php if ($settings['timeline'] == 'yes') : ?> line-timeline<?php endif; ?>" data-limit="<?php echo esc_attr($resume_limit); ?>">
+					<?php
 					$args = [
 						'post_type' => $settings['post_type'],
 						'posts_per_page' => -1,
 					];
 
-					if ( ! empty($settings['taxonomy_terms']) ) {
+					if (! empty($settings['taxonomy_terms'])) {
 						$args['tax_query'] = [
 							[
 								'taxonomy' => $settings['taxonomy_type'],
@@ -832,207 +885,263 @@ class RyanCV_Resume_Dynamic_Widget extends Widget_Base {
 							]
 						];
 					}
-					
-					$query = new \WP_Query( $args );
-					
-					if ( $query->have_posts() ) :
-						while ( $query->have_posts() ) : $query->the_post();
+
+					$query = new \WP_Query($args);
+					$resume_has_more = $query->post_count > $resume_limit;
+
+					if ($query->have_posts()) :
+						while ($query->have_posts()) : $query->the_post();
 							$post_id = get_the_ID();
-							
-							$is_active = $this->get_mapped_field_value( 'active_field', $post_id );
-							$is_active_status = in_array( $is_active, ['yes', '1', 1, true, 'true'], true );
-							
-							$image_raw = $this->get_mapped_field_value( 'image_field', $post_id );
+
+							$is_active = $this->get_mapped_field_value('active_field', $post_id);
+							$is_active_status = in_array($is_active, ['yes', '1', 1, true, 'true'], true);
+
+							$image_raw = $this->get_mapped_field_value('image_field', $post_id);
 							$image_url = '';
-							if ( is_array( $image_raw ) && isset( $image_raw['url'] ) ) {
+							if (is_array($image_raw) && isset($image_raw['url'])) {
 								$image_url = $image_raw['url'];
-							} elseif ( is_numeric( $image_raw ) ) {
-								$image_url = wp_get_attachment_image_url( $image_raw, 'full' );
-							} elseif ( is_string( $image_raw ) ) {
+							} elseif (is_numeric($image_raw)) {
+								$image_url = wp_get_attachment_image_url($image_raw, 'full');
+							} elseif (is_string($image_raw)) {
 								$image_url = $image_raw;
 							}
-							
-							$years = $this->get_mapped_field_value( 'years_field', $post_id );
-							$subtitle = $this->get_mapped_field_value( 'subtitle_field', $post_id );
-							$description = $this->get_mapped_field_value( 'description_field', $post_id );
-							$button_type = $this->get_mapped_field_value( 'button_type_field', $post_id );
-							$button_label = $this->get_mapped_field_value( 'button_label_field', $post_id );
-							$button_link = $this->get_mapped_field_value( 'button_link_field', $post_id );
-							$button_new_window = $this->get_mapped_field_value( 'button_new_window_field', $post_id );
-							
-							$button_image_raw = $this->get_mapped_field_value( 'button_image_field', $post_id );
+
+							$years = $this->get_mapped_field_value('years_field', $post_id);
+							$subtitle = $this->get_mapped_field_value('subtitle_field', $post_id);
+							$description = $this->get_mapped_field_value('description_field', $post_id);
+							$button_type = $this->get_mapped_field_value('button_type_field', $post_id);
+							$button_label = $this->get_mapped_field_value('button_label_field', $post_id);
+							$button_link = $this->get_mapped_field_value('button_link_field', $post_id);
+							$button_new_window = $this->get_mapped_field_value('button_new_window_field', $post_id);
+
+							$button_image_raw = $this->get_mapped_field_value('button_image_field', $post_id);
 							$button_image_url = '';
-							if ( is_array( $button_image_raw ) && isset( $button_image_raw['url'] ) ) {
+							if (is_array($button_image_raw) && isset($button_image_raw['url'])) {
 								$button_image_url = $button_image_raw['url'];
-							} elseif ( is_numeric( $button_image_raw ) ) {
-								$button_image_url = wp_get_attachment_image_url( $button_image_raw, 'full' );
-							} elseif ( is_string( $button_image_raw ) ) {
+							} elseif (is_numeric($button_image_raw)) {
+								$button_image_url = wp_get_attachment_image_url($button_image_raw, 'full');
+							} elseif (is_string($button_image_raw)) {
 								$button_image_url = $button_image_raw;
 							}
 
-							$new_window_status = in_array( $button_new_window, ['yes', '1', 1, true, 'true'], true );
-							?>
+							$new_window_status = in_array($button_new_window, ['yes', '1', 1, true, 'true'], true);
 
-							<div class="resume-item border-line-h<?php if ( $is_active_status ) : ?> active<?php endif; ?><?php if ( $settings['layout'] == 'style-2' ) : ?> resume-style-two<?php endif; ?>">
-								<?php if ( $settings['layout'] == 'style-2' ) : ?><div class="info"><?php endif; ?>
-									<?php if ( $image_url ) : ?>
-									<div class="image">
-										<?php if ( ! empty($button_link) && $button_type == 'link' ) : ?>
-										<a href="<?php echo esc_url( $button_link ); ?>"<?php if ( $new_window_status ) echo ' target="_blank"'; ?>>
-										<?php endif; ?>
-											<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" />
-										<?php if ( ! empty($button_link) && $button_type == 'link' ) : ?>
-										</a>
-										<?php endif; ?>
-									</div>
+							// this changed: Items beyond the limit get a hidden class so the Load More script
+							// below can target and reveal them.
+							$resume_hidden_class = ($resume_index >= $resume_limit) ? ' ryancv-hidden-item' : '';
+					?>
+
+							<div class="resume-item border-line-h<?php echo esc_attr($resume_hidden_class); ?><?php if ($is_active_status) : ?> active<?php endif; ?><?php if ($settings['layout'] == 'style-2') : ?> resume-style-two<?php endif; ?>">
+								<?php if ($settings['layout'] == 'style-2') : ?><div class="info"><?php endif; ?>
+									<?php if ($image_url) : ?>
+										<div class="image">
+											<?php if (! empty($button_link) && $button_type == 'link') : ?>
+												<a href="<?php echo esc_url($button_link); ?>" <?php if ($new_window_status) echo ' target="_blank"'; ?>>
+												<?php endif; ?>
+												<img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr(get_the_title()); ?>" />
+												<?php if (! empty($button_link) && $button_type == 'link') : ?>
+												</a>
+											<?php endif; ?>
+										</div>
 									<?php endif; ?>
-									<?php if ( $years ) : ?>
-									<?php if ( $settings['layout'] == 'style-2' ) : ?><div class="date-row"><?php endif; ?>
-									<div class="date">
-										<span><?php echo wp_kses_post( $years ); ?></span>
-									</div>
-									<?php if ( $settings['layout'] == 'style-2' ) : ?></div><?php endif; ?>
+									<?php if ($years) : ?>
+										<?php if ($settings['layout'] == 'style-2') : ?><div class="date-row"><?php endif; ?>
+											<div class="date">
+												<span><?php echo wp_kses_post($years); ?></span>
+											</div>
+											<?php if ($settings['layout'] == 'style-2') : ?>
+											</div><?php endif; ?>
 									<?php endif; ?>
-									
+
 									<div class="name">
-										<span><?php echo wp_kses_post( get_the_title() ); ?></span>
+										<span><?php echo wp_kses_post(get_the_title()); ?></span>
 									</div>
-									
-									<?php if ( $subtitle ) : ?>
-									<div class="company">
-										<span><?php echo wp_kses_post( $subtitle ); ?></span>
-									</div>
+
+									<?php if ($subtitle) : ?>
+										<div class="company">
+											<span><?php echo wp_kses_post($subtitle); ?></span>
+										</div>
 									<?php endif; ?>
-								<?php if ( $settings['layout'] == 'style-2' ) : ?></div><?php endif; ?>
-								
-								<?php if ( $settings['layout'] == 'style-2' ) : ?><div class="desc"><?php endif; ?>
-									<?php if ( $description ) : ?>
-									<div class="single-post-text">
-										<div><?php echo wp_kses_post( $description ); ?></div>
-									</div>
+									<?php if ($settings['layout'] == 'style-2') : ?>
+									</div><?php endif; ?>
+
+								<?php if ($settings['layout'] == 'style-2') : ?><div class="desc"><?php endif; ?>
+									<?php if ($description) : ?>
+										<div class="single-post-text">
+											<div><?php echo wp_kses_post($description); ?></div>
+										</div>
 									<?php endif; ?>
-									
-									<?php if ( ! empty($button_image_url) && $button_label && $button_type == 'image' ) : ?>
-									<a href="<?php echo esc_url( $button_image_url ); ?>" class="lnk lnk-2">
-										<span class="text"><?php echo esc_html( $button_label ); ?></span>
-										<i class="fas fa-angle-right"></i>
-									</a>
+
+									<?php if (! empty($button_image_url) && $button_label && $button_type == 'image') : ?>
+										<a href="<?php echo esc_url($button_image_url); ?>" class="lnk lnk-2">
+											<span class="text"><?php echo esc_html($button_label); ?></span>
+											<i class="fas fa-angle-right"></i>
+										</a>
 									<?php endif; ?>
-									
-									<?php if ( ! empty($button_link) && $button_label && $button_type == 'link' ) : ?>
-									<a href="<?php echo esc_url( $button_link ); ?>" class="lnk lnk-2"<?php if ( $new_window_status ) echo ' target="_blank"'; ?>>
-										<span class="text"><?php echo esc_html( $button_label ); ?></span>
-										<i class="fas fa-angle-right"></i>
-									</a>
+
+									<?php if (! empty($button_link) && $button_label && $button_type == 'link') : ?>
+										<a href="<?php echo esc_url($button_link); ?>" class="lnk lnk-2" <?php if ($new_window_status) echo ' target="_blank"'; ?>>
+											<span class="text"><?php echo esc_html($button_label); ?></span>
+											<i class="fas fa-angle-right"></i>
+										</a>
 									<?php endif; ?>
-								<?php if ( $settings['layout'] == 'style-2' ) : ?></div><?php endif; ?>
+									<?php if ($settings['layout'] == 'style-2') : ?>
+									</div><?php endif; ?>
 							</div>
-							<?php
+					<?php
+							$resume_index++;
 						endwhile;
 						wp_reset_postdata();
 					endif; ?>
 				</div>
 
-			<?php elseif ( $settings['items'] ) : ?>
+				<?php
+				// this changed: Load More button uses the theme's native .lnk/.button/.arrow markup inside
+				// .bts.bts-center, so it inherits the same hover transition (accent color + arrow slide) as
+				// the blog's own Load More button, straight from style.css.
+				if ($resume_has_more) : ?>
+					<div class="bts bts-center ryancv-resume-load-more-wrap">
+						<a href="#" class="lnk button load-more ryancv-resume-load-more-btn">
+							<span class="text"><?php echo esc_html($settings['load_more_text']); ?></span>
+							<span class="arrow"></span>
+						</a>
+					</div>
+					<style>
+						.ryancv-resume-list-container .ryancv-hidden-item {
+							display: none !important;
+						}
+					</style>
+					<script>
+						jQuery(document).ready(function($) {
+							var $container = $('.ryancv-resume-list-container[data-limit]').last();
+							var limit = parseInt($container.attr('data-limit'), 10);
+							var $btnWrap = $container.next('.ryancv-resume-load-more-wrap');
+
+							$btnWrap.find('.ryancv-resume-load-more-btn').on('click', function(e) {
+								e.preventDefault();
+								var $hidden = $container.find('.ryancv-hidden-item');
+								var $toShow = $hidden.slice(0, limit);
+
+								// this changed: Reveal uses the theme's own animate.css classes (fadeInUpTwo)
+								// instead of an instant show, so newly revealed items rise + scale in, matching
+								// motion used elsewhere in the theme.
+								$toShow.removeClass('ryancv-hidden-item animated fadeInUpTwo').show();
+								void $toShow[0].offsetWidth; // force reflow so the animation restarts cleanly
+								$toShow.addClass('animated fadeInUpTwo');
+
+								// this changed: fadeOut(500) close on exhaustion, matching the blog Load More
+								// button's own end-of-list behavior exactly.
+								if ($container.find('.ryancv-hidden-item').length === 0) {
+									$btnWrap.fadeOut(500);
+								}
+							});
+						});
+					</script>
+				<?php endif; ?>
+
+			<?php elseif ($settings['items']) : ?>
 				<!-- Static Content -->
-				<div class="resume-items<?php if ( $settings['timeline'] == 'yes' ) : ?> line-timeline<?php endif; ?>">
-					<?php foreach ( $settings['items'] as $index => $item ) :
-						$item_years = $this->get_repeater_setting_key( 'years', 'items', $index );
-						$this->add_inline_editing_attributes( $item_years, 'basic' );
+				<div class="resume-items<?php if ($settings['timeline'] == 'yes') : ?> line-timeline<?php endif; ?>">
+					<?php foreach ($settings['items'] as $index => $item) :
+						$item_years = $this->get_repeater_setting_key('years', 'items', $index);
+						$this->add_inline_editing_attributes($item_years, 'basic');
 
-						$item_title = $this->get_repeater_setting_key( 'title', 'items', $index );
-						$this->add_inline_editing_attributes( $item_title, 'basic' );
+						$item_title = $this->get_repeater_setting_key('title', 'items', $index);
+						$this->add_inline_editing_attributes($item_title, 'basic');
 
-						$item_subtitle = $this->get_repeater_setting_key( 'subtitle', 'items', $index );
-						$this->add_inline_editing_attributes( $item_subtitle, 'basic' );
+						$item_subtitle = $this->get_repeater_setting_key('subtitle', 'items', $index);
+						$this->add_inline_editing_attributes($item_subtitle, 'basic');
 
-						$item_text = $this->get_repeater_setting_key( 'text', 'items', $index );
-						$this->add_inline_editing_attributes( $item_text, 'advanced' );
+						$item_text = $this->get_repeater_setting_key('text', 'items', $index);
+						$this->add_inline_editing_attributes($item_text, 'advanced');
 
-						$item_button = $this->get_repeater_setting_key( 'button_label', 'items', $index );
-						$this->add_inline_editing_attributes( $item_button, 'none' );
+						$item_button = $this->get_repeater_setting_key('button_label', 'items', $index);
+						$this->add_inline_editing_attributes($item_button, 'none');
 					?>
-					<div class="resume-item border-line-h<?php if ( $item['active'] == 'yes' ) : ?> active<?php endif; ?><?php if ( $settings['layout'] == 'style-2' ) : ?> resume-style-two<?php endif; ?>">
-						<?php if ( $settings['layout'] == 'style-2' ) : ?><div class="info"><?php endif; ?>
-							<?php
+						<div class="resume-item border-line-h<?php if ($item['active'] == 'yes') : ?> active<?php endif; ?><?php if ($settings['layout'] == 'style-2') : ?> resume-style-two<?php endif; ?>">
+							<?php if ($settings['layout'] == 'style-2') : ?><div class="info"><?php endif; ?>
+								<?php
 								$image = '';
-								if ( ! empty( $item['image'] ) ) {
-									if ( ! empty( $item['image']['id'] ) ) {
-										$image = wp_get_attachment_image_url( $item['image']['id'], 'full' );
-									} elseif ( ! empty( $item['image']['url'] ) ) {
+								if (! empty($item['image'])) {
+									if (! empty($item['image']['id'])) {
+										$image = wp_get_attachment_image_url($item['image']['id'], 'full');
+									} elseif (! empty($item['image']['url'])) {
 										$image = $item['image']['url'];
 									}
 								}
-								if ( $image ) :
-							?>
-							<div class="image">
-								<?php if ( ! empty($item['button_link']) && $item['button_type'] == 'link' ) : if ( ! empty($item['button_link']['url']) ) : ?>
-								<a <?php if ( $item['button_link'] ) : if ( $item['button_link']['is_external'] ) : ?> target="_blank"<?php endif; ?><?php if ( $item['button_link']['nofollow'] ) : ?> rel="nofollow"<?php endif; ?> href="<?php echo esc_url( $item['button_link']['url'] ); ?>"<?php endif; ?>>
-								<?php endif; ?><?php endif; ?>
-									<img src="<?php echo esc_url( $image ); ?>"<?php if ( $item['title'] ) : ?> alt="<?php echo esc_attr( $item['title'] ); ?>"<?php endif; ?> />
-								<?php if ( ! empty($item['button_link']) && $item['button_type'] == 'link' ) : if ( ! empty($item['button_link']['url']) ) : ?>
-								</a>
-								<?php endif; ?><?php endif; ?>
-							</div>
-							<?php endif; ?>
-							<?php if ( $item['years'] ) : ?>
-							<?php if ( $settings['layout'] == 'style-2' ) : ?><div class="date-row"><?php endif; ?>
-							<div class="date">
-								<span <?php echo $this->get_render_attribute_string( $item_years ); ?>>
-									<?php echo wp_kses_post( $item['years'] ); ?>
-								</span>
-							</div>
-							<?php if ( $settings['layout'] == 'style-2' ) : ?></div><?php endif; ?>
-							<?php endif; ?>
-							<?php if ( $item['title'] ) : ?>
-							<div class="name">
-								<span <?php echo $this->get_render_attribute_string( $item_title ); ?>>
-									<?php echo wp_kses_post( $item['title'] ); ?>
-								</span>
-							</div>
-							<?php endif; ?>
-							<?php if ( $item['subtitle'] ) : ?>
-							<div class="company">
-								<span <?php echo $this->get_render_attribute_string( $item_subtitle ); ?>>
-									<?php echo wp_kses_post( $item['subtitle'] ); ?>
-								</span>
-							</div>
-							<?php endif; ?>
-						<?php if ( $settings['layout'] == 'style-2' ) : ?></div><?php endif; ?>
-						<?php if ( $settings['layout'] == 'style-2' ) : ?><div class="desc"><?php endif; ?>
-							<?php if ( $item['text'] ) : ?>
-							<div class="single-post-text">
-								<div <?php echo $this->get_render_attribute_string( $item_text ); ?>>
-									<?php echo wp_kses_post( $item['text'] ); ?>
-								</div>
-							</div>
-							<?php endif; ?>
-							<?php if ( ! empty($item['button_image']) && $item['button_label'] && $item['button_type'] == 'image' ) : if ( ! empty($item['button_image']['url']) ) : ?>
-							<a href="<?php echo esc_url( $item['button_image']['url'] ); ?>" class="lnk lnk-2">
-								<span class="text" <?php echo $this->get_render_attribute_string( $item_button ); ?>>
-									<?php echo esc_html( $item['button_label'] ); ?>
-								</span>
-								<i class="fas fa-angle-right"></i>
-							</a>
-							<?php endif; ?><?php endif; ?>
-							<?php if ( ! empty($item['button_link']) && $item['button_label'] && $item['button_type'] == 'link' ) : if ( ! empty($item['button_link']['url']) ) : ?>
-							<a <?php if ( $item['button_link'] ) : if ( $item['button_link']['is_external'] ) : ?> target="_blank"<?php endif; ?><?php if ( $item['button_link']['nofollow'] ) : ?> rel="nofollow"<?php endif; ?> href="<?php echo esc_url( $item['button_link']['url'] ); ?>"<?php endif; ?> class="lnk lnk-2">
-								<span class="text" <?php echo $this->get_render_attribute_string( $item_button ); ?>>
-									<?php echo esc_html( $item['button_label'] ); ?>
-								</span>
-								<i class="fas fa-angle-right"></i>
-							</a>
-							<?php endif; ?><?php endif; ?>
-						<?php if ( $settings['layout'] == 'style-2' ) : ?></div><?php endif; ?>
-					</div>
+								if ($image) :
+								?>
+									<div class="image">
+										<?php if (! empty($item['button_link']) && $item['button_type'] == 'link') : if (! empty($item['button_link']['url'])) : ?>
+												<a <?php if ($item['button_link']) : if ($item['button_link']['is_external']) : ?> target="_blank" <?php endif; ?><?php if ($item['button_link']['nofollow']) : ?> rel="nofollow" <?php endif; ?> href="<?php echo esc_url($item['button_link']['url']); ?>" <?php endif; ?>>
+													<?php endif; ?><?php endif; ?>
+													<img src="<?php echo esc_url($image); ?>" <?php if ($item['title']) : ?> alt="<?php echo esc_attr($item['title']); ?>" <?php endif; ?> />
+													<?php if (! empty($item['button_link']) && $item['button_type'] == 'link') : if (! empty($item['button_link']['url'])) : ?>
+												</a>
+												<?php endif; ?><?php endif; ?>
+									</div>
+								<?php endif; ?>
+								<?php if ($item['years']) : ?>
+									<?php if ($settings['layout'] == 'style-2') : ?><div class="date-row"><?php endif; ?>
+										<div class="date">
+											<span <?php echo $this->get_render_attribute_string($item_years); ?>>
+												<?php echo wp_kses_post($item['years']); ?>
+											</span>
+										</div>
+										<?php if ($settings['layout'] == 'style-2') : ?>
+										</div><?php endif; ?>
+								<?php endif; ?>
+								<?php if ($item['title']) : ?>
+									<div class="name">
+										<span <?php echo $this->get_render_attribute_string($item_title); ?>>
+											<?php echo wp_kses_post($item['title']); ?>
+										</span>
+									</div>
+								<?php endif; ?>
+								<?php if ($item['subtitle']) : ?>
+									<div class="company">
+										<span <?php echo $this->get_render_attribute_string($item_subtitle); ?>>
+											<?php echo wp_kses_post($item['subtitle']); ?>
+										</span>
+									</div>
+								<?php endif; ?>
+								<?php if ($settings['layout'] == 'style-2') : ?>
+								</div><?php endif; ?>
+							<?php if ($settings['layout'] == 'style-2') : ?><div class="desc"><?php endif; ?>
+								<?php if ($item['text']) : ?>
+									<div class="single-post-text">
+										<div <?php echo $this->get_render_attribute_string($item_text); ?>>
+											<?php echo wp_kses_post($item['text']); ?>
+										</div>
+									</div>
+								<?php endif; ?>
+								<?php if (! empty($item['button_image']) && $item['button_label'] && $item['button_type'] == 'image') : if (! empty($item['button_image']['url'])) : ?>
+										<a href="<?php echo esc_url($item['button_image']['url']); ?>" class="lnk lnk-2">
+											<span class="text" <?php echo $this->get_render_attribute_string($item_button); ?>>
+												<?php echo esc_html($item['button_label']); ?>
+											</span>
+											<i class="fas fa-angle-right"></i>
+										</a>
+										<?php endif; ?><?php endif; ?>
+										<?php if (! empty($item['button_link']) && $item['button_label'] && $item['button_type'] == 'link') : if (! empty($item['button_link']['url'])) : ?>
+												<a <?php if ($item['button_link']) : if ($item['button_link']['is_external']) : ?> target="_blank" <?php endif; ?><?php if ($item['button_link']['nofollow']) : ?> rel="nofollow" <?php endif; ?> href="<?php echo esc_url($item['button_link']['url']); ?>" <?php endif; ?> class="lnk lnk-2">
+													<span class="text" <?php echo $this->get_render_attribute_string($item_button); ?>>
+														<?php echo esc_html($item['button_label']); ?>
+													</span>
+													<i class="fas fa-angle-right"></i>
+												</a>
+												<?php endif; ?><?php endif; ?>
+												<?php if ($settings['layout'] == 'style-2') : ?>
+								</div><?php endif; ?>
+						</div>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
 
 		</div>
 
-		<?php
+<?php
 	}
 }
 
-Plugin::instance()->widgets_manager->register( new RyanCV_Resume_Dynamic_Widget() );
+Plugin::instance()->widgets_manager->register(new RyanCV_Resume_Dynamic_Widget());
