@@ -1,0 +1,8 @@
+.theme-style-dark .education-image img{
+        filter: invert(1);
+}
+
+.bord.nmj-title{
+    font-size: var( --e-global-typography-78422c4-font-size );
+    font-weight: var( --e-global-typography-78422c4-font-weight );
+}
